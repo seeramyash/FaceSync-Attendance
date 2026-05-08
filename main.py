@@ -36,12 +36,20 @@ def tick():
     
     # Schedule the next update after 1000 milliseconds (1 second)
     clock.after(1000, tick)
+##################################################################################
+# Function to resize widgets dynamically
+def resize_widgets(event):
+    global bg_photo
+    # Resize background image
+    resized_bg = bg_image.resize((event.width, event.height), Image.LANCZOS)
+    bg_photo = ImageTk.PhotoImage(resized_bg)
+    background_label.config(image=bg_photo)
 
 
 ###################################################################################
 
 def contact():
-    mess._show(title='Contact us', message="Please contact us on : 'shubhamkumar8180323@gmail.com' ")
+    mess._show(title='Contact us', message="Please contact us on : 'yashwanth_seeram@srmap.edu.in' ")
 
 ###################################################################################
 
@@ -369,78 +377,107 @@ mont={'01':'January',
 
 window = tk.Tk()
 window.geometry("1280x720")
-window.resizable(True,False)
+window.state('zoomed')  # Start maximized
 window.title("Attendance System")
-window.configure(background='#2d420a')
+window.configure(background='#1e1e2f')
 
-# Load the background image
-bg_image = Image.open("background_image1.png")
+# Load and resize background image
+bg_image = Image.open("hex-particles-medical-grid-hexagon-pattern-technology-background-loop-SBV-337391226-4K_mp4.jpg")
 bg_photo = ImageTk.PhotoImage(bg_image)
-
-# Set the background image of the window
 background_label = tk.Label(window, image=bg_photo)
 background_label.place(x=0, y=0, relwidth=1, relheight=1)
 
-frame1 = tk.Frame(window, bg="#c79cff")
+# Bind window resizing event to dynamically resize widgets
+window.bind("<Configure>", resize_widgets)
+
+# Start the clock update
+clock = tk.Label(window, fg="white", bg="#3b3b58", font=('Arial', 14, 'bold'))
+clock.place(relx=0.50, rely=0.09, relwidth=0.18)
+tick()
+
+# Set background image
+background_label = tk.Label(window, image=bg_photo)
+background_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+# Frames
+frame1 = tk.Frame(window, bg="#2b2b3c", bd=2, relief="ridge")  # Dark Grayish-Blue
 frame1.place(relx=0.11, rely=0.17, relwidth=0.39, relheight=0.80)
 
-frame2 = tk.Frame(window, bg="#c79cff")
+frame2 = tk.Frame(window, bg="#2b2b3c", bd=2, relief="ridge")
 frame2.place(relx=0.51, rely=0.17, relwidth=0.38, relheight=0.80)
 
-message3 = tk.Label(window, text="Face Recognition Based Attendance Monitoring System" ,fg="white",bg="#2d420a" ,width=55 ,height=1,font=('comic', 29, ' bold '))
+# Title
+message3 = tk.Label(
+    window,
+    text="Face Recognition Based Attendance Monitoring System",
+    fg="white",
+    bg="#1e1e2f",
+    width=55,
+    height=1,
+    font=('Arial', 25, 'bold')
+)
 message3.place(x=10, y=10)
 
-datef = tk.Label(window, text=day + "-" + mont[month] + "-" + year, fg="#ff61e5", bg="green",
-                 width=20, font=('comic', 15, ' bold '))
-datef.pack(fill='both', expand=True)
+# Date and Time Labels
+day, month, year = time.strftime("%d"), time.strftime("%m"), time.strftime("%Y")
+mont = {"01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr", "05": "May", "06": "Jun",
+        "07": "Jul", "08": "Aug", "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec"}
+
+datef = tk.Label(window, text=f"{day}-{mont[month]}-{year}", fg="white", bg="#3b3b58",
+                 width=20, font=('Arial', 14, 'bold'))
 datef.place(relx=0.30, rely=0.09)
 
-clock = tk.Label(window, fg="#ff61e5", bg="green", width=20, font=('comic', 15, ' bold '))
+clock = tk.Label(window, fg="white", bg="#3b3b58", width=20, font=('Arial', 14, 'bold'))
 clock.place(relx=0.50, rely=0.09)
 tick()
 
-head2 = tk.Label(frame2, text="                       For New Registrations                       ", fg="black",bg="#00fcca" ,font=('comic', 17, ' bold ') )
-head2.place(x=0,y=-5)
+# Section Headers
+head1 = tk.Label(frame1, text="For Already Registered", fg="white", bg="#3b3b58", font=('Arial', 15, 'bold'))
+head1.place(x=0, y=-5)
 
-head1 = tk.Label(frame1, text="                       For Already Registered                       ", fg="black",bg="#00fcca" ,font=('comic', 17, ' bold ') )
-head1.place(x=0,y=-5)
+head2 = tk.Label(frame2, text="For New Registrations", fg="white", bg="#3b3b58", font=('Arial', 15, 'bold'))
+head2.place(x=0, y=-5)
 
-lbl = tk.Label(frame2, text="Enter ID",width=20  ,height=1  ,fg="black"  ,bg="#c79cff" ,font=('comic', 17, ' bold ') )
+# Entry Labels and Fields in Frame2
+lbl = tk.Label(frame2, text="Enter ID", width=20, height=1, fg="white", bg="#2b2b3c", font=('Arial', 14, 'bold'))
 lbl.place(x=80, y=55)
 
-txt = tk.Entry(frame2,width=32 ,fg="black",font=('comic', 15, ' bold '))
+txt = tk.Entry(frame2, width=32, fg="black", font=('Arial', 13))
 txt.place(x=30, y=88)
 
-lbl2 = tk.Label(frame2, text="Enter Name",width=20  ,fg="black"  ,bg="#c79cff" ,font=('comic', 17, ' bold '))
+lbl2 = tk.Label(frame2, text="Enter Name", width=20, fg="white", bg="#2b2b3c", font=('Arial', 14, 'bold'))
 lbl2.place(x=80, y=140)
 
-txt2 = tk.Entry(frame2,width=32 ,fg="black",font=('comic', 15, ' bold ')  )
+txt2 = tk.Entry(frame2, width=32, fg="black", font=('Arial', 13))
 txt2.place(x=30, y=173)
 
-message1 = tk.Label(frame2, text="1)Take Images  >>>  2)Save Profile" ,bg="#c79cff" ,fg="black"  ,width=39 ,height=1, activebackground = "#3ffc00" ,font=('comic', 15, ' bold '))
+# Instructions
+message1 = tk.Label(frame2, text="1) Take Images  >>>  2) Save Profile",
+                     bg="#2b2b3c", fg="white", width=39, height=1, font=('Arial', 13, 'bold'))
 message1.place(x=7, y=230)
 
-message = tk.Label(frame2, text="" ,bg="#c79cff" ,fg="black"  ,width=39,height=1, activebackground = "#3ffc00" ,font=('comic', 16, ' bold '))
+# Output Message Label
+message = tk.Label(frame2, text="", bg="#2b2b3c", fg="white", width=39, height=1, font=('Arial', 14, 'bold'))
 message.place(x=7, y=450)
 
-lbl3 = tk.Label(frame1, text="Attendance",width=20  ,fg="black"  ,bg="#c79cff"  ,height=1 ,font=('comic', 15, ' bold '))
+# Attendance Label in Frame1
+lbl3 = tk.Label(frame1, text="Attendance", width=20, fg="white", bg="#2b2b3c",
+                height=1, font=('Arial', 14, 'bold'))
 lbl3.place(x=100, y=125)
 
-
-
-res=0
-exists = os.path.isfile("StudentDetails\StudentDetails.csv")
+# Count the number of registrations
+res = 0
+exists = os.path.isfile("StudentDetails/StudentDetails.csv")
 if exists:
-    with open("StudentDetails\StudentDetails.csv", 'r') as csvFile1:
+    with open("StudentDetails/StudentDetails.csv", 'r') as csvFile1:
         reader1 = csv.reader(csvFile1)
         for l in reader1:
-            res = res + 1
+            res += 1
     res = (res // 2) - 1
     csvFile1.close()
 else:
     res = 0
-message.configure(text='Total Registrations till now  : '+str(res))
-
+message.configure(text=f'Total Registrations till now: {res}')
 ##################### MENUBAR #################################
 
 menubar = tk.Menu(window,relief='ridge')
